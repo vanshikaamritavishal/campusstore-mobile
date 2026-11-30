@@ -62,9 +62,10 @@ type Product = {
 8. Back button and both tabs work from every screen.
 
 ## Screenshots
-![Home](screenshots/home.png)
-![Category](screenshots/category.png)
-![Empty category](screenshots/empty-category.png)
+![Home](screenshots/home.jpeg)
+![Category](screenshots/category.jpeg)
+![Empty category](screenshots/empty-category.jpeg)
+![Invalid id](screenshots/invalid-id.jpeg)
 
 ## Progress
 - A1: static home shell
