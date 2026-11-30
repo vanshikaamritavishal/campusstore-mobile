@@ -13,3 +13,11 @@ A campus essentials browsing app built with Expo, React Native and TypeScript. S
 npm install
 npx expo start
 ```
+
+
+## Assignment 2: Search state and category grid
+- Search box is now controlled with useState, with a clear button that only shows when there is text
+- "Searching for: ..." preview appears when the trimmed text is not empty (no filtering yet)
+- Category type and local categories array in src/data/categories.ts
+- Reusable CategoryCard component with a typed onPress callback, rendered with categories.map
+- Tapping a card shows an alert with the category name
