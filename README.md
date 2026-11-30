@@ -21,3 +21,11 @@ npx expo start
 - Category type and local categories array in src/data/categories.ts
 - Reusable CategoryCard component with a typed onPress callback, rendered with categories.map
 - Tapping a card shows an alert with the category name
+
+
+## Assignment 3: Category navigation
+- Root layout is a Stack, with the Home and Explore tabs living in src/app/(tabs)
+- One dynamic screen at src/app/category/[id].tsx instead of a file per category
+- Home uses useRouter().push with the category id as a param
+- The category screen finds the category with find() and sets the header title with category?.name ?? 'Category'
+- An unknown id such as /category/999 shows "Category not found" with a Back to Home button

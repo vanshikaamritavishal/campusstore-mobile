@@ -1,6 +1,6 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
-  Alert,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -10,16 +10,16 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import CategoryCard from '../components/CategoryCard';
-import { categories, Category } from '../data/categories';
+import CategoryCard from '../../components/CategoryCard';
+import { categories, Category } from '../../data/categories';
 
 export default function HomeScreen() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
 
   const handleCategoryPress = (category: Category) => {
-    Alert.alert(category.name, `You picked ${category.name}. The category page is coming soon.`);
+    router.push({ pathname: '/category/[id]', params: { id: category.id } });
   };
-
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
