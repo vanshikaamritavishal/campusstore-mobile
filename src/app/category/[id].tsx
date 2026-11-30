@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ProductCard from '../../components/ProductCard';
@@ -30,22 +30,31 @@ export default function CategoryScreen() {
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
 
       {category ? (
-        <ScrollView contentContainerStyle={styles.content}>
-          <Text style={styles.title}>{category.name}</Text>
-          <Text style={styles.count}>
-            {categoryProducts.length} {categoryProducts.length === 1 ? 'item' : 'items'}
-          </Text>
-
-          {categoryProducts.length === 0 && (
-            <Text style={styles.emptyText}>No products in this category yet.</Text>
-          )}
-
-          <View style={styles.grid}>
-            {categoryProducts.map((product) => (
-              <ProductCard key={product.id} product={product} onAdd={handleAdd} />
-            ))}
-          </View>
-        </ScrollView>
+        <FlatList
+          data={categoryProducts}
+          keyExtractor={(item) => item.id}
+          numColumns={2}
+          renderItem={({ item }) => <ProductCard product={item} onAdd={handleAdd} />}
+          columnWrapperStyle={styles.row}
+          contentContainerStyle={styles.listContent}
+          ListHeaderComponent={
+            <View style={styles.listHeader}>
+              <Text style={styles.title}>{category.name}</Text>
+              <Text style={styles.count}>
+                {categoryProducts.length} {categoryProducts.length === 1 ? 'item' : 'items'}
+              </Text>
+            </View>
+          }
+          ListEmptyComponent={
+            <View style={styles.emptyBox}>
+              <Text style={styles.emptyTitle}>Nothing here yet</Text>
+              <Text style={styles.emptyText}>
+                {category.name} has no products right now. Check back soon or
+                browse another category.
+              </Text>
+            </View>
+          }
+        />
       ) : (
         <View style={styles.notFound}>
           <Text style={styles.emoji}>🔍</Text>
@@ -65,8 +74,14 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F4F7F6',
   },
-  content: {
+  listContent: {
     padding: 16,
+  },
+  row: {
+    justifyContent: 'space-between',
+  },
+  listHeader: {
+    marginBottom: 16,
   },
   title: {
     fontSize: 24,
@@ -77,16 +92,26 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#5B6B75',
     marginTop: 2,
-    marginBottom: 16,
+  },
+  emptyBox: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E1E8EC',
+    borderRadius: 12,
+    padding: 20,
+    alignItems: 'center',
+  },
+  emptyTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#0B3D4F',
   },
   emptyText: {
     fontSize: 15,
-    color: '#5B6B75',
-  },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
+    lineHeight: 22,
+    color: '#3A4B55',
+    textAlign: 'center',
+    marginTop: 6,
   },
   notFound: {
     flex: 1,
