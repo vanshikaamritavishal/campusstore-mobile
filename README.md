@@ -29,3 +29,11 @@ npx expo start
 - Home uses useRouter().push with the category id as a param
 - The category screen finds the category with find() and sets the header title with category?.name ?? 'Category'
 - An unknown id such as /category/999 shows "Category not found" with a Back to Home button
+
+
+## Assignment 4: Products and reusable cards
+- Product type and 12 products in src/data/products.ts, each linked to a category through categoryId
+- Reusable ProductCard with typed props (product, onAdd)
+- Category screen filters with products.filter and renders ProductCard with map
+- ADD shows an alert with the product name saying the cart is coming soon (no cart state)
+- Unknown category handling from A3 is still there
