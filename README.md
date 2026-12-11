@@ -1,14 +1,18 @@
 # CampusStore Mobile
 
+## Week 1&2: Frontend
+
 A campus essentials browsing app built with Expo, React Native and TypeScript. Students can browse stationery, snacks, study gear, bottles and room essentials. It is a browsing interface only, with no checkout, cart or login.
 
 ## Run it
+
 ```
 npm install
 npx expo start
 ```
 
 ## Navigation flow
+
 ```text
 Root Stack
 ├── (tabs)               Home and Explore, bottom tab bar
@@ -18,6 +22,7 @@ Root Stack
 ```
 
 ## Folder tree
+
 ```text
 src/
   app/
@@ -37,6 +42,7 @@ src/
 ```
 
 ## TypeScript models
+
 ```ts
 type Category = { id: string; name: string; image: string };
 
@@ -49,9 +55,11 @@ type Product = {
   image: string;
 };
 ```
+
 `product.categoryId` points at `category.id`. Price is stored as a number and the ₹ sign is added in the UI.
 
 ## Test scenarios
+
 1. Home opens with the header, search box and category grid.
 2. Typing in search shows "Searching for: ..."; the ✕ button clears it and disappears.
 3. Every category card opens the right category with the right title.
@@ -62,14 +70,28 @@ type Product = {
 8. Back button and both tabs work from every screen.
 
 ## Screenshots
+
 ![Home](screenshots/home.jpeg)
 ![Category](screenshots/category.jpeg)
 ![Empty category](screenshots/empty-category.jpeg)
 ![Invalid id](screenshots/invalid-id.jpeg)
 
 ## Progress
+
 - A1: static home shell
 - A2: controlled search and data-driven category grid
 - A3: stack and tabs with a dynamic category screen
 - A4: typed products, filtering and ProductCard
 - A5: FlatList catalog with empty and not-found states
+
+## Week 3: Backend
+
+### Assignment 6: Database schema
+
+- Supabase project created, tables defined in database/schema.sql
+- category: generated id (primary key), unique non-null name, non-null image, created_at
+- products: generated id, name, image, quantity (text), price numeric(10,2) with a nonnegative check, category_id foreign key
+- Relationship: one category has many products. products.category_id references category.id with ON DELETE RESTRICT, so a category that still has products cannot be deleted
+- RLS is enabled on both tables and no policies exist yet
+- database/tests.sql shows a null name, a negative price and an invalid category being rejected
+- screenshots added in database/docs/evidence folder 
