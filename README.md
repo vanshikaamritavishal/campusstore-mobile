@@ -117,3 +117,12 @@ Query results: all categories 5, all products 16, Snacks 3, ILIKE "bottle" 2, pr
 - The publishable key only identifies the project and its role; it does not grant extra power. What a client can do is decided by grants and policies.
 - A SQL Editor query does not prove public access, because the editor runs as a privileged role. Postman with the publishable key does.
 - Policies and grants are in database/permissions.sql; test evidence is in docs/evidence/api-tests.md. The guest PATCH was denied and the price stayed the same.
+
+### Assignment 9: Live categories
+
+- Home now loads categories from Supabase with supabase-js, using the project URL and publishable key from EXPO_PUBLIC variables (.env is ignored, .env.example has blank placeholders)
+- utils/supabase.ts returns null when configuration is missing, and Home shows a readable message instead of crashing
+- Category type moved to src/types/category.ts; numeric database ids are converted to strings before navigation
+- useEffect runs once on mount, selects only id, name and image, and ignores the response if the screen unmounted first
+- Loading, request error and empty states are separate; the grid still uses the reusable CategoryCard
+- Known limitation at this milestone: the category screen still uses the local product arrays from Assignment 5, with ids aligned to the seeded database ids. Live products arrive in Assignment 10.
