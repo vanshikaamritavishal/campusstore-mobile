@@ -95,3 +95,14 @@ type Product = {
 - RLS is enabled on both tables and no policies exist yet
 - database/tests.sql shows a null name, a negative price and an invalid category being rejected
 - screenshots added in database/docs/evidence folder 
+
+
+### Assignment 7: Seed data and queries
+- 5 campus categories and 16 products in database/seed.sql; category ids are resolved by name, so nothing assumes sequential ids
+- One category and one product (Room Essentials, LED Fairy String Lights) were added by hand in the Table Editor; the seed file skips rows that already exist, so running it twice creates no duplicates
+- Image links are temporary placeholders
+- database/queries.sql covers list, filter by category, ILIKE search, price filter and sort, JOIN, COUNT with GROUP BY (left join, so empty categories show 0) and a targeted UPDATE
+- Odd-count categories: Snacks, Study Gear, Bottles & Mugs and Room Essentials have 3 products each
+- screenshots added in database/docs/evidence folder 
+
+Query results: all categories 5, all products 16, Snacks 3, ILIKE "bottle" 2, price under 100 gives 6, targeted update changed 1 row.
